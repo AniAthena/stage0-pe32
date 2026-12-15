@@ -10,6 +10,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 A full-source bootstrap for Windows, in the shape of
 [stage0-posix](https://github.com/oriansj/stage0-posix).
 
+This repository is a fork of Gavin John's Windows port,
+[Pandapip1/stage0-pe32](https://github.com/Pandapip1/stage0-pe32), and
+[nova-pkgs](https://github.com/Novavero-AI/nova-pkgs) pins it as the seed of
+its bootstrap.
+
 Every program in the chain is built from source by the chain itself, starting
 from a 1623-byte seed whose own annotated source is in the tree. Each link is
 written in the language of the link below it, so the whole thing can be audited
@@ -290,10 +295,10 @@ Everything M2libc's `unistd.h` and `sys/stat.h` declare is there.
 `__ntdll_resolve(name)` finds a routine by walking this process's own
 PEB -> Ldr -> module list and ntdll's own export table, in-process, and
 `__ntobject(path)` turns a filename into the OBJECT_ATTRIBUTES around an NT
-path that every ntdll call naming a file wants. `x86/Development/
-ntdll-resolve-test.c` checks it against every routine the fixed-slot
-mechanism below resolves, by name, and confirms a name ntdll does not export
-comes back NULL rather than something else's address.
+path that every ntdll call naming a file wants.
+`x86/Development/ntdll-resolve-test.c` checks it against every routine the
+fixed-slot mechanism below resolves, by name, and confirms a name ntdll does
+not export comes back NULL rather than something else's address.
 
 Underneath that, hex0 through M0 -- which have no C compiler yet and so
 cannot call `__ntdll_resolve` -- reach ntdll by a fixed
